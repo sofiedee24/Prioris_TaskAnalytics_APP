@@ -42,6 +42,11 @@ class RegisteredUserController extends Controller
         ]);
 
         event(new Registered($user));
+        /** saan nanggaling si event? Ano ginagawa ni event? Saan nanggaling si Registered? Ano gusto mangyari ni Registered?
+         * 
+         * 
+         */
+
 
         Auth::login($user);
 

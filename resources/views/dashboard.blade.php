@@ -16,12 +16,14 @@
             <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg p-6">
                 <div class="flex justify-between items-center mb-4">
                     <h3 class="text-lg font-semibold text-gray-800 dark:text-gray-200">Tasks Table</h3>
-                    <a href="#" 
-                       class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-md text-sm shadow-sm">
+                    <!-- Button that opens modal -->
+                    <button onclick="openModal()" 
+                        class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-md text-sm shadow-sm">
                         + Create Task
-                    </a>
+                    </button>
                 </div>
 
+                <!-- Task Table -->
                 <div class="overflow-x-auto">
                     <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700 rounded-lg overflow-hidden">
                         <thead class="bg-gray-100 dark:bg-gray-700">
@@ -33,23 +35,11 @@
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
-                            @php
-                                // Temporary sample data (replace with DB later)
-                                $tasks = [
-                                    (object)['id' => 1, 'title' => 'Design Login Page', 'assigned_to' => 'John Doe'],
-                                    (object)['id' => 2, 'title' => 'Fix API Integration', 'assigned_to' => 'Jane Smith'],
-                                    (object)['id' => 3, 'title' => 'Write Documentation', 'assigned_to' => 'Alice Brown'],
-                                    (object)['id' => 4, 'title' => 'Setup Database Schema', 'assigned_to' => 'Michael Scott'],
-                                    (object)['id' => 5, 'title' => 'Create API Endpoints', 'assigned_to' => 'Dwight Schrute'],
-                                    (object)['id' => 6, 'title' => 'Frontend Styling', 'assigned_to' => 'Pam Beesly'],
-                                    (object)['id' => 7, 'title' => 'User Authentication', 'assigned_to' => 'Jim Halpert'],
-                                    (object)['id' => 8, 'title' => 'Testing & QA', 'assigned_to' => 'Stanley Hudson'],
-                                    (object)['id' => 9, 'title' => 'Deploy to Production', 'assigned_to' => 'Kevin Malone'],
-                                    (object)['id' => 10, 'title' => 'Project Review Meeting', 'assigned_to' => 'Angela Martin'],
-                                ];
-                            @endphp
-
-                            @foreach ($tasks as $task)
+                            @foreach ([
+                                (object)['id' => 1, 'title' => 'Design Login Page', 'assigned_to' => 'John Doe'],
+                                (object)['id' => 2, 'title' => 'Fix API Integration', 'assigned_to' => 'Jane Smith'],
+                                (object)['id' => 3, 'title' => 'Write Documentation', 'assigned_to' => 'Alice Brown'],
+                            ] as $task)
                                 <tr class="hover:bg-gray-50 dark:hover:bg-gray-600">
                                     <td class="px-6 py-4 text-sm text-gray-800 dark:text-gray-200">{{ $task->id }}</td>
                                     <td class="px-6 py-4 text-sm text-gray-800 dark:text-gray-200">{{ $task->title }}</td>
@@ -68,28 +58,41 @@
                         </tbody>
                     </table>
                 </div>
-
-                <!-- Pagination -->
-                <div class="flex justify-between items-center mt-4">
-                    <p class="text-sm text-gray-600 dark:text-gray-400">Showing 1 to 10 of 42 tasks</p>
-                    <div class="flex space-x-1">
-                        <button class="px-3 py-1 rounded-md border border-gray-300 dark:border-gray-700 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-200 dark:hover:bg-gray-600">
-                            Previous
-                        </button>
-                        <button class="px-3 py-1 rounded-md bg-blue-500 text-white text-sm">1</button>
-                        <button class="px-3 py-1 rounded-md border border-gray-300 dark:border-gray-700 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-200 dark:hover:bg-gray-600">
-                            2
-                        </button>
-                        <button class="px-3 py-1 rounded-md border border-gray-300 dark:border-gray-700 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-200 dark:hover:bg-gray-600">
-                            3
-                        </button>
-                        <button class="px-3 py-1 rounded-md border border-gray-300 dark:border-gray-700 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-200 dark:hover:bg-gray-600">
-                            Next
-                        </button>
-                    </div>
-                </div>
-
             </div>
         </main>
     </div>
+
+    <!-- Modal -->
+    <div id="taskModal" class="fixed inset-0 bg-gray-900 bg-opacity-50 hidden flex items-center justify-center z-50">
+        <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg w-full max-w-md p-6">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-lg font-semibold text-gray-800 dark:text-gray-200">Create Task</h2>
+                <button onclick="closeModal()" class="text-gray-500 hover:text-gray-800 dark:hover:text-gray-300">&times;</button>
+            </div>
+            <form>
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">Task Title</label>
+                    <input type="text" class="w-full mt-1 px-3 py-2 border rounded-md focus:ring focus:ring-blue-500 dark:bg-gray-700 dark:text-gray-200">
+                </div>
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">Assign To</label>
+                    <input type="text" class="w-full mt-1 px-3 py-2 border rounded-md focus:ring focus:ring-blue-500 dark:bg-gray-700 dark:text-gray-200">
+                </div>
+                <div class="flex justify-end">
+                    <button type="button" onclick="closeModal()" class="mr-2 px-4 py-2 bg-gray-300 hover:bg-gray-400 rounded-md">Cancel</button>
+                    <button type="submit" class="px-4 py-2 bg-green-500 hover:bg-green-600 text-white rounded-md">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Script -->
+    <script>
+        function openModal() {
+            document.getElementById('taskModal').classList.remove('hidden');
+        }
+        function closeModal() {
+            document.getElementById('taskModal').classList.add('hidden');
+        }
+    </script>
 </x-app-layout>
